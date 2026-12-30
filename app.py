@@ -3,10 +3,9 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
+import plotly.express as px
 
-# =====================================
 # 1. PAGE CONFIGURATION
-# =====================================
 
 st.set_page_config(
     page_title="Predictive Maintenance",
@@ -29,9 +28,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# =====================================
 # 2. LOAD MODELS
-# =====================================
 
 @st.cache_resource
 def load_models():
@@ -46,17 +43,12 @@ except Exception as e:
     st.stop()
 
 
-# =====================================
 # 3. SESSION STATE
-# =====================================
-
 if "history" not in st.session_state:
     st.session_state.history = []
 
 
-# =====================================
 # 4. HEADER
-# =====================================
 
 st.markdown(
     '<p class="main-header">⚙️ Intelligent Machine Health Monitor</p>',
@@ -69,10 +61,7 @@ st.markdown(
 )
 
 
-# =====================================
 # 5. SIDEBAR INPUTS
-# =====================================
-
 with st.sidebar:
 
     st.title("Sensor Inputs")
@@ -116,9 +105,7 @@ with st.sidebar:
     )
 
 
-# =====================================
 # 6. CURRENT TELEMETRY
-# =====================================
 
 st.markdown("### 📊 Current Telemetry")
 
@@ -133,9 +120,7 @@ col5.metric("Torque", f"{torque:.1f} Nm")
 st.divider()
 
 
-# =====================================
 # 7. FEATURE ENGINEERING
-# =====================================
 
 temp_diff = process_temp - air_temp
 
@@ -181,9 +166,7 @@ features_df = pd.DataFrame(
 )
 
 
-# =====================================
 # 9. DIAGNOSTIC PREDICTION
-# =====================================
 
 if predict_btn:
 
@@ -297,9 +280,7 @@ if predict_btn:
         st.error(f"Prediction error: {e}")
 
 
-# =====================================
 # 10. PREDICTION HISTORY
-# =====================================
 
 if st.session_state.history:
 
@@ -332,9 +313,7 @@ if st.session_state.history:
             st.rerun()
 
 
-# =====================================
 # 11. FOOTER
-# =====================================
 
 st.divider()
 
